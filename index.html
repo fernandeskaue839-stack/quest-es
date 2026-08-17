@@ -220,6 +220,36 @@
   .prova-mat{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:12px 14px;}
   .prova-mat .pm-nome{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-secondary); margin-bottom:4px;}
   .prova-mat .pm-val{font-family:'Fraunces', serif; font-size:18px; font-weight:600; color:var(--amber-text);}
+
+  /* ===== TELA NOTAS ===== */
+  .notas-header{margin-bottom:20px;}
+  .notas-header h2{font-family:'Fraunces', serif; font-size:28px; font-weight:600; margin-bottom:6px;}
+  .notas-header .sub{font-size:13px; color:var(--text-secondary);}
+
+  .notas-resumo{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;}
+
+  .notas-week-row{
+    background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:8px;
+    padding:14px 16px; margin-bottom:8px;
+  }
+  .notas-week-row.current{border-color:var(--amber);}
+  .notas-week-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+  .notas-week-top .nw-title{font-family:'Fraunces', serif; font-size:16px; font-weight:600;}
+  .notas-week-top .nw-tag{font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;}
+  .notas-inputs{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .notas-field{display:flex; flex-direction:column; gap:4px;}
+  .notas-field label{font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);}
+  .notas-field .input-row{display:flex; align-items:center; gap:6px;}
+  .notas-field input{
+    width:100%; background:var(--bg-row); border:1px solid var(--border-soft); border-radius:5px;
+    color:var(--text-primary); font-family:'JetBrains Mono', monospace; font-size:14px;
+    padding:8px 10px; text-align:center;
+  }
+  .notas-field input:focus{outline:none; border-color:var(--amber);}
+  .notas-field .of-total{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-muted); white-space:nowrap;}
+  .notas-pct{font-family:'Fraunces', serif; font-size:13px; margin-top:6px; color:var(--text-secondary);}
+  .notas-pct.good{color:var(--olive-text);}
+  .notas-pct.bad{color:var(--red-text);}
 </style>
 </head>
 <body>
@@ -233,6 +263,7 @@
   <div class="nav-pills">
     <button class="pill active" data-tab="agora">Agora</button>
     <button class="pill" data-tab="semana">Semana</button>
+    <button class="pill" data-tab="notas">Notas</button>
     <button class="pill" data-tab="dashboard">Desempenho</button>
   </div>
 
@@ -244,16 +275,16 @@
 // Edital nº 014/2026 SEDUC/SEPLAG — Professor de Matemática (cargo 12)
 // P1 (30q): Educação Brasileira (8) · Administração Pública (8) · Língua Portuguesa (8) · Leitura/Indicadores (6)
 // P2 (50q): Conhecimentos Específicos de Matemática
-// Ciclo de estudo: seg 10/08/2026 até dom 15/11/2026 (14 semanas) — corte-alvo: 10/11/2026
-const TOTAL_SEMANAS = 14;
+// Ciclo de estudo: seg 17/08/2026 até dom 22/11/2026 (13 semanas) — corte-alvo: 10/11/2026 (dentro da semana 13)
+const TOTAL_SEMANAS = 13;
 const DATA_LIMITE = "10/11/2026";
 
 const CICLOS = [
   {nome:"Ciclo 1 — Matemática: base", faixa:[1,4], cor:"#4a7fb5"},
   {nome:"Ciclo 2 — Matemática: avançado + P1", faixa:[5,8], cor:"#5aa88a"},
   {nome:"Ciclo 3 — Matemática: fechamento + Educação", faixa:[9,11], cor:"#9678c9"},
-  {nome:"Ciclo 4 — Simulados e revisão geral", faixa:[12,13], cor:"#c97a2e"},
-  {nome:"Ciclo 5 — Reta final (prova em 10/11)", faixa:[14,14], cor:"#c9422e"}
+  {nome:"Ciclo 4 — Simulados mistos, nível difícil", faixa:[12,12], cor:"#c97a2e"},
+  {nome:"Ciclo 5 — Reta final (prova em 10/11)", faixa:[13,13], cor:"#c9422e"}
 ];
 
 // Estrutura de horário fixa (minutos desde 00:00)
@@ -426,8 +457,9 @@ for(let s=9; s<=11; s++){
   SEMANAS_DETALHE[s] = { dias, ...simDom(60, "Médio/Difícil") };
 }
 
-// --- Semanas 12 e 13: tudo misturado, nível difícil ---
-for(let s=12; s<=13; s++){
+// --- Semana 12: tudo misturado, nível difícil (última semana antes da reta final) ---
+{
+  const s = 12;
   const dias = [];
   dias.push({d:"Segunda", blocos:[["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Disciplina mais fraca","revisão dirigida · Difícil"]]});
   ["Terça","Quarta","Quinta"].forEach(d=>{
@@ -437,8 +469,8 @@ for(let s=12; s<=13; s++){
   SEMANAS_DETALHE[s] = { dias, ...simDom(80, "Difícil") };
 }
 
-// --- Semana 14: reta final — prova-alvo 10/11/2026 (terça-feira) ---
-SEMANAS_DETALHE[14] = {
+// --- Semana 13: reta final — prova-alvo 10/11/2026 (terça-feira, dentro desta semana) ---
+SEMANAS_DETALHE[13] = {
   dias:[
     {d:"Segunda (09/11)", blocos:[["Matemática","Revisão relâmpago: geometria + funções"], ["Matemática","Revisão relâmpago: financeira + estatística"], ["Língua Portuguesa","Revisão relâmpago: gramática"]]},
     {d:"Terça (10/11) · DIA DA PROVA-ALVO", blocos:[["Revisão leve","reler caderno de erros, sem questão nova"], ["Descanso","chegar descansado — sem estudo pesado"]]},
@@ -453,19 +485,19 @@ SEMANAS_DETALHE[14] = {
 function weekData(n){ return SEMANAS_DETALHE[n]; }
 function cicloOf(n){ return CICLOS.find(c => n>=c.faixa[0] && n<=c.faixa[1]) || CICLOS[0]; }
 
-let state = {currentWeek:1, viewWeek:1, done:{}, activeTab:'agora', startMonday: null};
+let state = {currentWeek:1, viewWeek:1, done:{}, notas:{}, activeTab:'agora', startMonday: null};
 try{
-  const saved = localStorage.getItem('seduc-mat-tracker-v1');
+  const saved = localStorage.getItem('seduc-mat-tracker-v3');
   if (saved) state = Object.assign(state, JSON.parse(saved));
 }catch(e){}
 
-// Segunda-feira de referência da semana 1 = 10/08/2026 (fixo, não recalculado a partir de "hoje")
+// Segunda-feira de referência da semana 1 = 17/08/2026 (fixo, não recalculado a partir de "hoje")
 if(!state.startMonday){
-  state.startMonday = new Date(2026,7,10,0,0,0,0).getTime(); // mês 7 = agosto (0-indexed)
+  state.startMonday = new Date(2026,7,17,0,0,0,0).getTime(); // mês 7 = agosto (0-indexed)
 }
 
 function persist(){
-  try{ localStorage.setItem('seduc-mat-tracker-v1', JSON.stringify(state)); }catch(e){}
+  try{ localStorage.setItem('seduc-mat-tracker-v3', JSON.stringify(state)); }catch(e){}
 }
 
 // dow: 1=seg...5=sex. Segunda e sexta têm 3 blocos; terça/quarta/quinta têm 2.
@@ -773,13 +805,122 @@ function renderSemana(){
   if(nextBtn) nextBtn.addEventListener('click', ()=>{ if(n<TOTAL_SEMANAS){ state.viewWeek=n+1; persist(); renderSemana(); }});
 }
 
-let chartInstance1 = null, chartInstance2 = null;
+function qtdQuestoesSemana(wd){
+  // wd.sim[1] é tipo "35 questões (P1+P2) · Fácil" — extrai o número
+  const m = wd.sim[1].match(/(\d+)/);
+  return m ? parseInt(m[1],10) : 0;
+}
+
+function renderNotas(){
+  const container = document.getElementById('content');
+  const ctxNow = getNowContext();
+  let html = '';
+
+  html += '<div class="notas-header"><h2>Notas dos simulados</h2><div class="sub">Registre os acertos do simulado de sábado e domingo de cada semana, até '+DATA_LIMITE+'.</div></div>';
+
+  // resumo geral
+  let totalAcertos=0, totalQuestoes=0, semanasComNota=0;
+  for(let n=1;n<=TOTAL_SEMANAS;n++){
+    const wd = weekData(n);
+    const qtd = qtdQuestoesSemana(wd);
+    ['sab','dom'].forEach(prefix=>{
+      const v = state.notas[n+'-'+prefix];
+      if(v!==undefined && v!==null && v!==''){
+        totalAcertos += Number(v); totalQuestoes += qtd; semanasComNota++;
+      }
+    });
+  }
+  const mediaPct = totalQuestoes>0 ? Math.round(totalAcertos/totalQuestoes*100) : 0;
+
+  html += '<div class="notas-resumo">';
+  html += '<div class="metric-card"><div class="m-label">Simulados registrados</div><div class="m-value">'+semanasComNota+'</div><div class="m-sub">de '+(TOTAL_SEMANAS*2)+' no total</div></div>';
+  html += '<div class="metric-card"><div class="m-label">Média geral de acerto</div><div class="m-value">'+(totalQuestoes>0? mediaPct+'%':'—')+'</div><div class="m-sub">'+totalAcertos+' de '+totalQuestoes+' questões</div></div>';
+  html += '</div>';
+
+  for(let n=1;n<=TOTAL_SEMANAS;n++){
+    const wd = weekData(n);
+    const qtd = qtdQuestoesSemana(wd);
+    const isCurrent = n===ctxNow.weekNum;
+    html += '<div class="notas-week-row'+(isCurrent?' current':'')+'">';
+    html += '<div class="notas-week-top"><span class="nw-title">Semana '+n+'</span><span class="nw-tag">'+qtd+' questões cada</span></div>';
+    html += '<div class="notas-inputs">';
+    ['sab','dom'].forEach(prefix=>{
+      const label = prefix==='sab' ? 'Sábado' : 'Domingo';
+      const val = state.notas[n+'-'+prefix];
+      const valAttr = (val!==undefined && val!==null) ? val : '';
+      let pctHtml = '';
+      if(valAttr!=='' && qtd>0){
+        const pct = Math.round(Number(valAttr)/qtd*100);
+        const cls = pct>=60 ? 'good' : (pct<40 ? 'bad' : '');
+        pctHtml = '<div class="notas-pct '+cls+'">'+pct+'% de acerto</div>';
+      }
+      html += '<div class="notas-field"><label>'+label+'</label><div class="input-row">'
+        +'<input type="number" min="0" max="'+qtd+'" inputmode="numeric" placeholder="0" value="'+valAttr+'" data-notakey="'+n+'-'+prefix+'" data-qtd="'+qtd+'">'
+        +'<span class="of-total">/ '+qtd+'</span></div>'+pctHtml+'</div>';
+    });
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+
+  document.querySelectorAll('input[data-notakey]').forEach(input=>{
+    input.addEventListener('change', ()=>{
+      const key = input.getAttribute('data-notakey');
+      const qtd = Number(input.getAttribute('data-qtd'));
+      let v = input.value;
+      if(v===''){ delete state.notas[key]; }
+      else{
+        let num = Math.max(0, Math.min(qtd, Math.round(Number(v))));
+        state.notas[key] = num;
+      }
+      persist();
+      renderNotas();
+    });
+  });
+}
+
+let chartInstance1 = null, chartInstance2 = null, chartInstance3 = null;
+
+function notasStats(){
+  const porSemana = []; // {n, sab, dom, mediaPct, qtd}
+  let melhor=null, pior=null;
+  let totalAcertos=0, totalQuestoes=0, registros=0;
+  let ultimasNotas = []; // sequência cronológica de % pra tendência
+  for(let n=1;n<=TOTAL_SEMANAS;n++){
+    const wd = weekData(n);
+    const qtd = qtdQuestoesSemana(wd);
+    const sab = state.notas[n+'-sab'];
+    const dom = state.notas[n+'-dom'];
+    let semanaAcertos=0, semanaQtd=0;
+    if(sab!==undefined){ semanaAcertos+=Number(sab); semanaQtd+=qtd; totalAcertos+=Number(sab); totalQuestoes+=qtd; registros++; ultimasNotas.push({n,dia:'Sáb',pct:Math.round(sab/qtd*100)}); }
+    if(dom!==undefined){ semanaAcertos+=Number(dom); semanaQtd+=qtd; totalAcertos+=Number(dom); totalQuestoes+=qtd; registros++; ultimasNotas.push({n,dia:'Dom',pct:Math.round(dom/qtd*100)}); }
+    const mediaPct = semanaQtd>0 ? Math.round(semanaAcertos/semanaQtd*100) : null;
+    if(mediaPct!==null){
+      if(!melhor || mediaPct>melhor.pct) melhor = {n, pct:mediaPct};
+      if(!pior || mediaPct<pior.pct) pior = {n, pct:mediaPct};
+    }
+    porSemana.push({n, sab, dom, qtd, mediaPct});
+  }
+  // tendência: compara média das 2 últimas notas registradas vs as 2 anteriores
+  let tendencia = null;
+  if(ultimasNotas.length>=2){
+    const recentes = ultimasNotas.slice(-2);
+    const anteriores = ultimasNotas.slice(-4,-2);
+    const mediaRecente = recentes.reduce((a,b)=>a+b.pct,0)/recentes.length;
+    if(anteriores.length>0){
+      const mediaAnterior = anteriores.reduce((a,b)=>a+b.pct,0)/anteriores.length;
+      tendencia = Math.round(mediaRecente - mediaAnterior);
+    }
+  }
+  return {porSemana, melhor, pior, totalAcertos, totalQuestoes, registros, mediaGeral: totalQuestoes>0?Math.round(totalAcertos/totalQuestoes*100):null, tendencia};
+}
 
 function renderDashboard(){
   const op = overallProgress();
   const weeksComplete = Array.from({length:TOTAL_SEMANAS},(_,i)=>i+1).filter(n=>{
     const p = weekProgress(n); return p.doneCt===p.total;
   }).length;
+  const ns = notasStats();
 
   const container = document.getElementById('content');
   let html = '';
@@ -787,6 +928,25 @@ function renderDashboard(){
   html += '<div class="metric-card"><div class="m-label">Semanas concluídas</div><div class="m-value">'+weeksComplete+'/'+TOTAL_SEMANAS+'</div><div class="m-sub">'+Math.round(weeksComplete/TOTAL_SEMANAS*100)+'% do total</div></div>';
   html += '<div class="metric-card"><div class="m-label">Blocos feitos</div><div class="m-value">'+op.d+'</div><div class="m-sub">de '+op.t+' no total</div></div>';
   html += '</div>';
+
+  // ===== Resumo de notas =====
+  html += '<div class="dash-grid">';
+  html += '<div class="metric-card"><div class="m-label">Média nos simulados</div><div class="m-value">'+(ns.mediaGeral!==null? ns.mediaGeral+'%' : '—')+'</div><div class="m-sub">'+ns.totalAcertos+' de '+ns.totalQuestoes+' questões · '+ns.registros+'/'+(TOTAL_SEMANAS*2)+' registrados</div></div>';
+  let tendHtml = '—', tendSub = 'ainda sem dados suficientes';
+  if(ns.tendencia!==null){
+    if(ns.tendencia>0){ tendHtml = '↑ +'+ns.tendencia+'pp'; tendSub = 'comparado aos 2 simulados anteriores'; }
+    else if(ns.tendencia<0){ tendHtml = '↓ '+ns.tendencia+'pp'; tendSub = 'comparado aos 2 simulados anteriores'; }
+    else { tendHtml = '→ estável'; tendSub = 'comparado aos 2 simulados anteriores'; }
+  }
+  html += '<div class="metric-card"><div class="m-label">Tendência recente</div><div class="m-value">'+tendHtml+'</div><div class="m-sub">'+tendSub+'</div></div>';
+  html += '</div>';
+
+  if(ns.melhor || ns.pior){
+    html += '<div class="dash-grid">';
+    html += '<div class="metric-card"><div class="m-label">Melhor semana</div><div class="m-value">'+(ns.melhor?ns.melhor.pct+'%':'—')+'</div><div class="m-sub">'+(ns.melhor?'Semana '+ns.melhor.n:'—')+'</div></div>';
+    html += '<div class="metric-card"><div class="m-label">Pior semana</div><div class="m-value">'+(ns.pior?ns.pior.pct+'%':'—')+'</div><div class="m-sub">'+(ns.pior?'Semana '+ns.pior.n:'—')+'</div></div>';
+    html += '</div>';
+  }
 
   const mMat = materiaProgress('Matemática');
   const mEduc = materiaProgress('Educação Brasileira');
@@ -799,6 +959,7 @@ function renderDashboard(){
   html += '<div class="prova-mat"><div class="pm-nome">Língua Portuguesa (P1 · 8q)</div><div class="pm-val">'+mPort.d+'/'+mPort.t+'</div></div>';
   html += '</div>';
 
+  html += '<div class="chart-panel"><h3>Evolução das notas (%)</h3><div class="chart-wrap"><canvas id="notas-chart"></canvas></div></div>';
   html += '<div class="chart-panel"><h3>Progresso acumulado</h3><div class="chart-wrap"><canvas id="progress-chart"></canvas></div></div>';
   html += '<div class="chart-panel"><h3>Blocos por semana</h3><div class="chart-wrap"><canvas id="weekly-chart"></canvas></div></div>';
   html += '<div class="chart-panel"><h3>Mapa das '+TOTAL_SEMANAS+' semanas</h3><div class="streak-row" id="streak-grid"></div></div>';
@@ -813,6 +974,22 @@ function renderDashboard(){
 
   if(chartInstance1) chartInstance1.destroy();
   if(chartInstance2) chartInstance2.destroy();
+  if(chartInstance3) chartInstance3.destroy();
+
+  // Gráfico de notas: linha sábado + linha domingo, eixo Y em %
+  const sabData = ns.porSemana.map(p=> p.sab!==undefined ? Math.round(p.sab/p.qtd*100) : null);
+  const domData = ns.porSemana.map(p=> p.dom!==undefined ? Math.round(p.dom/p.qtd*100) : null);
+  chartInstance3 = new Chart(document.getElementById('notas-chart').getContext('2d'), {
+    type:'line',
+    data:{labels, datasets:[
+      {label:'Sábado', data:sabData, borderColor:'#c97a2e', backgroundColor:'rgba(201,122,46,0.08)', spanGaps:true, tension:0.2, pointRadius:3, borderWidth:2},
+      {label:'Domingo', data:domData, borderColor:'#6fd0ff', backgroundColor:'rgba(111,208,255,0.08)', spanGaps:true, tension:0.2, pointRadius:3, borderWidth:2}
+    ]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:true, labels:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}}}},
+      scales:{x:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, maxTicksLimit:14}, grid:{color:'#232631'}},
+              y:{min:0, max:100, ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, stepSize:20}, grid:{color:'#232631'}}}}
+  });
 
   chartInstance1 = new Chart(document.getElementById('progress-chart').getContext('2d'), {
     type:'line',
@@ -846,6 +1023,7 @@ function renderTab(){
   document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active', p.getAttribute('data-tab')===state.activeTab));
   if(state.activeTab==='agora') renderAgora();
   else if(state.activeTab==='semana'){ state.viewWeek = getNowContext().weekNum; renderSemana(); }
+  else if(state.activeTab==='notas') renderNotas();
   else renderDashboard();
 }
 
