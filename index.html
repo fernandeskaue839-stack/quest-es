@@ -3,204 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SEDUC-CE · Professor de Matemática</title>
+<title>Rumo à SEDUC — agora é isso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
   :root{
-    --bg:#12141a;
-    --bg-panel:#191c24;
-    --bg-row:#1d212a;
-    --bg-row-hover:#232733;
-    --border:#2c3140;
-    --border-soft:#232631;
-    --amber:#4fb0e0;
-    --amber-dim:#2a6b8a33;
-    --amber-text:#6fd0ff;
-    --olive:#5f8f6e;
-    --olive-dim:#5f8f6e33;
-    --olive-text:#8fc79d;
-    --red-dim:#8a423333;
-    --red-text:#ff6b4a;
-    --text-primary:#e9ecf3;
-    --text-secondary:#9aa1b4;
-    --text-muted:#5f6578;
+    --bg:#12140f;
+    --bg-panel:#1a1c14;
+    --bg-row:#1f2117;
+    --bg-row-hover:#262819;
+    --border:#33351f;
+    --border-soft:#252718;
+    --teal:#3f8f7a;
+    --teal-dim:#3f8f7a33;
+    --teal-text:#6fbfa8;
+    --olive:#8a9450;
+    --olive-dim:#8a945033;
+    --olive-text:#b3c076;
+    --text-primary:#eef0e0;
+    --text-secondary:#a3a68c;
+    --text-muted:#6b6e58;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--text-primary);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-  }
+  body{background:var(--bg); color:var(--text-primary); font-family:'Inter', sans-serif; min-height:100vh;}
   .shell{max-width:640px; margin:0 auto; padding:24px 20px 100px;}
 
-  .topbar{
-    display:flex; justify-content:space-between; align-items:center;
-    margin-bottom:28px;
-  }
-  .topbar .brand{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);
-  }
-  .topbar .clock{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px; color:var(--amber-text);
-  }
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;}
+  .topbar .brand{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);}
+  .topbar .clock{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--teal-text);}
 
   .nav-pills{display:flex; gap:6px; margin-bottom:24px; background:var(--bg-panel); padding:4px; border-radius:8px; border:1px solid var(--border-soft);}
-  .pill{
-    flex:1; text-align:center; padding:9px 8px; border-radius:6px; cursor:pointer;
-    font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em;
-    color:var(--text-secondary); background:none; border:none;
-  }
-  .pill.active{background:var(--amber); color:#12141a; font-weight:600;}
+  .pill{flex:1; text-align:center; padding:9px 8px; border-radius:6px; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); background:none; border:none;}
+  .pill.active{background:var(--teal); color:#12140f; font-weight:600;}
 
-  /* ===== TELA "AGORA" ===== */
-  .now-card{
-    background:var(--bg-panel);
-    border:1px solid var(--border-soft);
-    border-radius:12px;
-    padding:28px 26px;
-    margin-bottom:16px;
-  }
-  .now-card .when{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;
-    margin-bottom:14px;
-  }
-  .now-card .status-tag{
-    display:inline-block;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px; padding:4px 10px; border-radius:4px; margin-bottom:16px;
-    text-transform:uppercase; letter-spacing:0.06em;
-  }
+  .now-card{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:12px; padding:28px 26px; margin-bottom:16px;}
+  .now-card .when{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px;}
+  .now-card .status-tag{display:inline-block; font-family:'JetBrains Mono', monospace; font-size:11px; padding:4px 10px; border-radius:4px; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.06em;}
   .status-tag.active{background:var(--olive-dim); color:var(--olive-text);}
   .status-tag.rest{background:var(--border-soft); color:var(--text-secondary);}
-  .status-tag.next{background:var(--amber-dim); color:var(--amber-text);}
+  .status-tag.next{background:var(--teal-dim); color:var(--teal-text);}
 
-  .now-disc{
-    font-family:'Fraunces', serif;
-    font-size:32px; font-weight:600; line-height:1.15; margin-bottom:6px;
-  }
-  .now-assunto{
-    font-family:'JetBrains Mono', monospace;
-    font-size:15px; color:var(--amber-text); margin-bottom:18px;
-  }
-  .now-time-range{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px; color:var(--text-secondary); margin-bottom:22px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .now-time-range .bar-mini{
-    flex:1; height:4px; background:var(--border-soft); border-radius:2px; overflow:hidden;
-  }
-  .now-time-range .bar-mini-fill{height:100%; background:var(--amber);}
+  .now-disc{font-family:'Fraunces', serif; font-size:32px; font-weight:600; line-height:1.15; margin-bottom:6px;}
+  .now-assunto{font-family:'JetBrains Mono', monospace; font-size:15px; color:var(--teal-text); margin-bottom:18px;}
+  .now-time-range{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text-secondary); margin-bottom:22px; display:flex; align-items:center; gap:8px;}
+  .now-time-range .bar-mini{flex:1; height:4px; background:var(--border-soft); border-radius:2px; overflow:hidden;}
+  .now-time-range .bar-mini-fill{height:100%; background:var(--teal);}
 
-  .big-btn{
-    width:100%; padding:16px; border-radius:8px; border:none; cursor:pointer;
-    font-family:'JetBrains Mono', monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.06em;
-    background:var(--olive); color:#12141a; font-weight:600;
-    transition:opacity .15s ease;
-  }
+  .big-btn{width:100%; padding:16px; border-radius:8px; border:none; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.06em; background:var(--olive); color:#12140f; font-weight:600; transition:opacity .15s ease;}
   .big-btn:hover{opacity:0.9;}
   .big-btn.done{background:var(--border-soft); color:var(--text-muted); cursor:default;}
   .big-btn.done:hover{opacity:1;}
 
-  .rest-msg{
-    font-family:'Fraunces', serif; font-size:24px; font-weight:500; margin-bottom:8px;
-  }
+  .rest-msg{font-family:'Fraunces', serif; font-size:24px; font-weight:500; margin-bottom:8px;}
   .rest-sub{font-size:13px; color:var(--text-secondary); line-height:1.6;}
 
-  .up-next{
-    background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:12px;
-    padding:16px 20px; margin-bottom:16px;
-  }
+  .up-next{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:12px; padding:16px 20px; margin-bottom:16px;}
   .up-next .label{font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:8px;}
 
-  .today-strip{
-    display:flex; gap:6px; margin-bottom:20px; overflow-x:auto; padding-bottom:4px;
-  }
-  .today-block-chip{
-    flex-shrink:0; padding:8px 12px; border-radius:6px; background:var(--bg-panel);
-    border:1px solid var(--border-soft); font-family:'JetBrains Mono', monospace; font-size:11px;
-    min-width:120px;
-  }
+  .today-strip{display:flex; gap:6px; margin-bottom:20px; overflow-x:auto; padding-bottom:4px;}
+  .today-block-chip{flex-shrink:0; padding:8px 12px; border-radius:6px; background:var(--bg-panel); border:1px solid var(--border-soft); font-family:'JetBrains Mono', monospace; font-size:11px; min-width:110px;}
   .today-block-chip.done{opacity:0.4;}
-  .today-block-chip.current{border-color:var(--amber); background:var(--amber-dim);}
+  .today-block-chip.current{border-color:var(--teal); background:var(--teal-dim);}
   .today-block-chip .cb-time{color:var(--text-muted); font-size:10px; margin-bottom:2px;}
   .today-block-chip .cb-disc{color:var(--text-primary);}
 
-  .week-progress-mini{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:14px 16px; background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:8px;
-    margin-top:20px;
-  }
+  .week-progress-mini{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:8px; margin-top:20px;}
   .week-progress-mini .wp-label{font-size:12px; color:var(--text-secondary);}
-  .week-progress-mini .wp-value{font-family:'Fraunces', serif; font-size:18px; font-weight:600; color:var(--amber-text);}
+  .week-progress-mini .wp-value{font-family:'Fraunces', serif; font-size:18px; font-weight:600; color:var(--teal-text);}
 
-  .countdown-strip{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:12px 16px; background:var(--red-dim); border:1px solid #8a423366; border-radius:8px;
-    margin-bottom:16px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--red-text);
-  }
+  .filters-note{font-size:12px; color:var(--text-muted); margin-top:16px; padding:12px 14px; background:var(--bg-panel); border-left:2px solid var(--teal); line-height:1.6;}
 
-  .filters-note{
-    font-size:12px; color:var(--text-muted); margin-top:16px; padding:12px 14px;
-    background:var(--bg-panel); border-left:2px solid var(--amber); line-height:1.6;
-  }
-
-  /* ===== TELA SEMANA ===== */
   .week-nav-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
   .week-nav-header h2{font-family:'Fraunces', serif; font-size:28px; font-weight:600;}
   .wk-arrow{background:var(--bg-panel); border:1px solid var(--border-soft); color:var(--text-secondary); width:34px; height:34px; border-radius:6px; cursor:pointer; font-size:16px;}
   .wk-arrow:disabled{opacity:0.3;}
 
-  .cycle-tag{
-    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
-    text-transform:uppercase; padding:3px 8px; border-radius:3px; display:inline-block; margin-bottom:12px;
-  }
+  .cycle-tag{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; display:inline-block; margin-bottom:12px;}
 
   .day-block{margin:22px 0; padding-bottom:16px; border-bottom:1px solid var(--border-soft);}
   .day-block:last-of-type{border-bottom:none;}
-  .day-label{
-    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;
-    display:flex; justify-content:space-between; align-items:baseline;
-  }
-  .day-label .day-span{color:var(--amber-text); font-size:10px;}
+  .day-label{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; display:flex; justify-content:space-between; align-items:baseline;}
+  .day-label .day-span{color:var(--teal-text); font-size:10px;}
 
-  .task-row{
-    display:flex; align-items:flex-start; gap:12px; padding:12px 14px;
-    background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:4px;
-    margin-bottom:6px; cursor:pointer; transition:background .1s ease, border-color .1s ease;
-  }
+  .task-row{display:flex; align-items:flex-start; gap:12px; padding:12px 14px; background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:4px; margin-bottom:6px; cursor:pointer; transition:background .1s ease, border-color .1s ease;}
   .task-row:hover{background:var(--bg-row-hover); border-color:var(--border);}
   .task-row.checked{background:transparent; border-color:var(--border-soft);}
-  .task-check{
-    width:18px; height:18px; border-radius:3px; border:1.5px solid var(--text-muted);
-    flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center;
-    transition:all .1s ease;
-  }
+  .task-check{width:18px; height:18px; border-radius:3px; border:1.5px solid var(--text-muted); flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; transition:all .1s ease;}
   .task-row.checked .task-check{background:var(--olive); border-color:var(--olive);}
   .task-check svg{width:11px; height:11px; opacity:0; transition:opacity .1s ease;}
   .task-row.checked .task-check svg{opacity:1;}
   .task-content{flex:1;}
-  .task-time{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--amber-text); margin-bottom:3px; display:block;}
+  .task-time{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--teal-text); margin-bottom:3px; display:block;}
   .task-row.checked .task-time{color:var(--text-muted);}
   .task-filter-line{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text-primary); line-height:1.5;}
   .task-row.checked .task-filter-line{color:var(--text-muted); text-decoration:line-through;}
-  .task-filter-line .disc{color:var(--amber-text);}
+  .task-filter-line .disc{color:var(--teal-text);}
   .task-row.checked .task-filter-line .disc{color:var(--text-muted);}
   .task-arrow{color:var(--text-muted); font-size:12px; margin:0 2px;}
-  .interval-hint{margin:2px 0 8px 30px; color:var(--text-muted); font-family:'JetBrains Mono', monospace; font-size:11px;}
 
-  /* ===== TELA DESEMPENHO ===== */
   .dash-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;}
   .metric-card{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:16px 18px;}
   .metric-card .m-label{font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;}
-  .metric-card .m-value{font-family:'Fraunces', serif; font-size:26px; font-weight:600; color:var(--amber-text);}
+  .metric-card .m-value{font-family:'Fraunces', serif; font-size:26px; font-weight:600; color:var(--teal-text);}
   .metric-card .m-sub{font-size:11px; color:var(--text-secondary); margin-top:4px;}
 
   .chart-panel{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:18px 20px; margin-bottom:16px;}
@@ -208,62 +113,22 @@
   .chart-wrap{position:relative; height:220px;}
 
   .streak-row{display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;}
-  .streak-cell{
-    width:26px; height:26px; border-radius:3px; background:var(--border-soft);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--text-muted);
-  }
-  .streak-cell.complete{background:var(--olive); color:#12141a;}
-  .streak-cell.current{border:1.5px solid var(--amber);}
-
-  .prova-mat-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;}
-  .prova-mat{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:12px 14px;}
-  .prova-mat .pm-nome{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-secondary); margin-bottom:4px;}
-  .prova-mat .pm-val{font-family:'Fraunces', serif; font-size:18px; font-weight:600; color:var(--amber-text);}
-
-  /* ===== TELA NOTAS ===== */
-  .notas-header{margin-bottom:20px;}
-  .notas-header h2{font-family:'Fraunces', serif; font-size:28px; font-weight:600; margin-bottom:6px;}
-  .notas-header .sub{font-size:13px; color:var(--text-secondary);}
-
-  .notas-resumo{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;}
-
-  .notas-week-row{
-    background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:8px;
-    padding:14px 16px; margin-bottom:8px;
-  }
-  .notas-week-row.current{border-color:var(--amber);}
-  .notas-week-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
-  .notas-week-top .nw-title{font-family:'Fraunces', serif; font-size:16px; font-weight:600;}
-  .notas-week-top .nw-tag{font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;}
-  .notas-inputs{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .notas-field{display:flex; flex-direction:column; gap:4px;}
-  .notas-field label{font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);}
-  .notas-field .input-row{display:flex; align-items:center; gap:6px;}
-  .notas-field input{
-    width:100%; background:var(--bg-row); border:1px solid var(--border-soft); border-radius:5px;
-    color:var(--text-primary); font-family:'JetBrains Mono', monospace; font-size:14px;
-    padding:8px 10px; text-align:center;
-  }
-  .notas-field input:focus{outline:none; border-color:var(--amber);}
-  .notas-field .of-total{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-muted); white-space:nowrap;}
-  .notas-pct{font-family:'Fraunces', serif; font-size:13px; margin-top:6px; color:var(--text-secondary);}
-  .notas-pct.good{color:var(--olive-text);}
-  .notas-pct.bad{color:var(--red-text);}
+  .streak-cell{width:26px; height:26px; border-radius:3px; background:var(--border-soft); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--text-muted);}
+  .streak-cell.complete{background:var(--olive); color:#12140f;}
+  .streak-cell.current{border:1.5px solid var(--teal);}
 </style>
 </head>
 <body>
 
 <div class="shell">
   <div class="topbar">
-    <span class="brand">SEDUC-CE · Prof. Matemática</span>
+    <span class="brand">Rumo à SEDUC-CE · Prof. Matemática</span>
     <span class="clock" id="live-clock">--:--</span>
   </div>
 
   <div class="nav-pills">
     <button class="pill active" data-tab="agora">Agora</button>
     <button class="pill" data-tab="semana">Semana</button>
-    <button class="pill" data-tab="notas">Notas</button>
     <button class="pill" data-tab="dashboard">Desempenho</button>
   </div>
 
@@ -271,311 +136,180 @@
 </div>
 
 <script>
-// ===================== CONFIGURAÇÃO DE PROVA =====================
-// Edital nº 014/2026 SEDUC/SEPLAG — Professor de Matemática (cargo 12)
-// P1 (30q): Educação Brasileira (8) · Administração Pública (8) · Língua Portuguesa (8) · Leitura/Indicadores (6)
-// P2 (50q): Conhecimentos Específicos de Matemática
-// Ciclo de estudo: seg 17/08/2026 até dom 22/11/2026 (13 semanas) — corte-alvo: 10/11/2026 (dentro da semana 13)
-const TOTAL_SEMANAS = 13;
-const DATA_LIMITE = "10/11/2026";
-
 const CICLOS = [
-  {nome:"Ciclo 1 — Matemática: base", faixa:[1,4], cor:"#4a7fb5"},
-  {nome:"Ciclo 2 — Matemática: avançado + P1", faixa:[5,8], cor:"#5aa88a"},
-  {nome:"Ciclo 3 — Matemática: fechamento + Educação", faixa:[9,11], cor:"#9678c9"},
-  {nome:"Ciclo 4 — Simulados mistos, nível difícil", faixa:[12,12], cor:"#c97a2e"},
-  {nome:"Ciclo 5 — Reta final (prova em 10/11)", faixa:[13,13], cor:"#c9422e"}
+  {nome:"Ciclo único — 14 semanas até o corte", faixa:[1,14], cor:"#3f8f7a"}
 ];
 
-// Estrutura de horário fixa (minutos desde 00:00)
 function hm(h,m){ return h*60+m; }
-// Segunda e sexta: 13:00-22:00, 3 blocos de ~2h40 com 2 pausas curtas
-const SCHED_SEG_SEX = [
-  {key:'b1', start:hm(13,0), end:hm(15,40)},
-  {key:'p1', start:hm(15,40), end:hm(16,0), label:'Intervalo'},
-  {key:'b2', start:hm(16,0), end:hm(18,40)},
-  {key:'p2', start:hm(18,40), end:hm(19,20), label:'Jantar / descanso'},
-  {key:'b3', start:hm(19,20), end:hm(22,0)}
-];
-// Terça, quarta e quinta: 20:00-23:30, 2 blocos de ~1h30 com 1 intervalo
-const SCHED_TER_QUI = [
-  {key:'b1', start:hm(20,0), end:hm(21,30)},
-  {key:'p1', start:hm(21,30), end:hm(21,40), label:'Intervalo'},
-  {key:'b2', start:hm(21,40), end:hm(23,30)}
-];
-// Sábado e domingo: só o simulado da semana + correção
-const SCHED_FDS = [
-  {key:'sim', start:hm(14,0), end:hm(17,0)},
-  {key:'gap1', start:hm(17,0), end:hm(17,30), label:'Descanso'},
-  {key:'cor', start:hm(17,30), end:hm(19,30)}
-];
 
-// ===================== BANCO DE ASSUNTOS =====================
-// Matemática (P2) — sequência linear pelos 19 itens do edital, dividida em sub-blocos
-const MAT = [
-  ["Matemática","1. Conjuntos numéricos e operações"],
-  ["Matemática","1. Divisibilidade, MDC, MMC, nº primos"],
-  ["Matemática","1. Potenciação e radiciação"],
-  ["Matemática","2. Equações de 1º e 2º graus"],
-  ["Matemática","2. Sistemas de equações e inequações"],
-  ["Matemática","3. Função: domínio, imagem, gráfico"],
-  ["Matemática","3. Função afim e quadrática"],
-  ["Matemática","3. Função modular e polinomial"],
-  ["Matemática","3. Função logarítmica e exponencial"],
-  ["Matemática","4. Trigonometria no triângulo retângulo"],
-  ["Matemática","4. Lei dos senos, cossenos e periodicidade"],
-  ["Matemática","5. Quadriláteros, polígonos, círculo"],
-  ["Matemática","5. Sólidos geométricos (prismas, pirâmides...)"],
-  ["Matemática","5. Geometria analítica: pontos e retas"],
-  ["Matemática","6. Sequências, PA e PG"],
-  ["Matemática","7. Matrizes e determinantes"],
-  ["Matemática","7. Sistemas lineares"],
-  ["Matemática","8. Análise combinatória"],
-  ["Matemática","8. Binômio de Newton"],
-  ["Matemática","9. Grandezas proporcionais e regra de três"],
-  ["Matemática","10. Estatística: tabelas, gráficos, medidas"],
-  ["Matemática","10. Probabilidade e probabilidade condicional"],
-  ["Matemática","11. Matemática financeira: juros simples/compostos"],
-  ["Matemática","11. Descontos e equivalência de capitais"],
-  ["Matemática","12. Cálculo diferencial e integral"],
-  ["Matemática","13. BNCC e DCRC para Matemática"],
-  ["Matemática","14-19. Ensino, avaliação e tendências em Ed. Matemática"]
+// Grades de horário por dia da semana (dow: 1=seg...6=sab, 0=dom)
+// 'p1' = bloco rotativo de Educação Brasileira / Administração Pública / Leitura e Interpretação de Dados (P1 do edital)
+const SCHED_SEG_SEX_LONGO = [ // Segunda e Sexta: 13:00-21:00
+  {key:'fac', start:hm(13,0), end:hm(15,0)},           // Faculdade 120min
+  {key:'gap0', start:hm(15,0), end:hm(15,10), label:'Intervalo'},
+  {key:'port', start:hm(15,10), end:hm(16,0)},          // Português 50min
+  {key:'gap1', start:hm(16,0), end:hm(16,10), label:'Intervalo'},
+  {key:'p1', start:hm(16,10), end:hm(16,50)},           // P1 rotativo 40min
+  {key:'gap1b', start:hm(16,50), end:hm(17,0), label:'Intervalo'},
+  {key:'red', start:hm(17,0), end:hm(18,0)},            // Redação 60min
+  {key:'gap2', start:hm(18,0), end:hm(18,15), label:'Intervalo'},
+  {key:'mat', start:hm(18,15), end:hm(21,0)}            // Matemática ~165min (resto)
 ];
-
-// Educação Brasileira: Temas Educacionais e Pedagógicos (P1 · 8 questões)
-const EDUC = [
-  ["Educação Brasileira","1. História da educação brasileira"],
-  ["Educação Brasileira","1.1-1.4 LDB, Lei 10.639, Lei 11.645, PNEs"],
-  ["Educação Brasileira","2. Estrutura da educação básica"],
-  ["Educação Brasileira","2.1-2.3 Tendências pedagógicas e gestão democrática, PPP"],
-  ["Educação Brasileira","3. Didática e processo de ensino-aprendizagem"],
-  ["Educação Brasileira","3.1-3.4 Planejamento didático e de aula"],
-  ["Educação Brasileira","4. Teorias da aprendizagem"],
-  ["Educação Brasileira","4.1-4.4 Inatismo, behaviorismo, temas contemporâneos"],
-  ["Educação Brasileira","5. BNCC: fundamentos e organização curricular"],
-  ["Educação Brasileira","6. Professor: formação e profissão"],
-  ["Educação Brasileira","7. Educação Integral em Tempo Integral"],
-  ["Educação Brasileira","8-8.3 Avaliações externas: Spaece, Saeb, Pisa"],
-  ["Educação Brasileira","9-10. PNE 2026-2036 e DCRC Ensino Médio"]
+const SCHED_TERCA = [ // 20:00-22:30
+  {key:'port', start:hm(20,0), end:hm(20,50)},
+  {key:'gap0', start:hm(20,50), end:hm(21,0), label:'Intervalo'},
+  {key:'p1', start:hm(21,0), end:hm(21,30)},            // P1 rotativo 30min
+  {key:'gap0b', start:hm(21,30), end:hm(21,35), label:'Intervalo'},
+  {key:'rlm', start:hm(21,35), end:hm(22,0)},           // RLM reduzido p/ 25min
+  {key:'gap1', start:hm(22,0), end:hm(22,5), label:'Intervalo'},
+  {key:'mat', start:hm(22,5), end:hm(22,30)}
+];
+const SCHED_QUARTA = [ // 20:00-22:30
+  {key:'port', start:hm(20,0), end:hm(20,50)},
+  {key:'gap0', start:hm(20,50), end:hm(21,0), label:'Intervalo'},
+  {key:'p1', start:hm(21,0), end:hm(21,30)},            // P1 rotativo 30min
+  {key:'gap1', start:hm(21,30), end:hm(21,35), label:'Intervalo'},
+  {key:'mat', start:hm(21,35), end:hm(22,30)}
+];
+const SCHED_QUINTA = [ // 20:00-22:30
+  {key:'port', start:hm(20,0), end:hm(20,50)},
+  {key:'gap0', start:hm(20,50), end:hm(21,0), label:'Intervalo'},
+  {key:'p1', start:hm(21,0), end:hm(21,30)},            // P1 rotativo 30min
+  {key:'gap0b', start:hm(21,30), end:hm(21,35), label:'Intervalo'},
+  {key:'atual', start:hm(21,35), end:hm(21,55)},        // Atualidades reduzido p/ 20min
+  {key:'gap1', start:hm(21,55), end:hm(22,0), label:'Intervalo'},
+  {key:'mat', start:hm(22,0), end:hm(22,30)}
+];
+const SCHED_SABADO = [ // 09:00-20:00
+  {key:'fac', start:hm(9,0), end:hm(11,0)},
+  {key:'gap0', start:hm(11,0), end:hm(11,15), label:'Intervalo'},
+  {key:'sim', start:hm(11,15), end:hm(13,0)},
+  {key:'almoco', start:hm(13,0), end:hm(14,30), label:'Almoço / descanso'},
+  {key:'corr', start:hm(14,30), end:hm(16,30)},
+  {key:'gap1', start:hm(16,30), end:hm(16,45), label:'Intervalo'},
+  {key:'mat', start:hm(16,45), end:hm(20,0)}
+];
+const SCHED_DOMINGO = [ // 10:00-15:00
+  {key:'fac', start:hm(10,0), end:hm(12,0)},
+  {key:'gap0', start:hm(12,0), end:hm(12,15), label:'Intervalo'},
+  {key:'sim', start:hm(12,15), end:hm(14,0)},
+  {key:'gap1', start:hm(14,0), end:hm(14,10), label:'Intervalo'},
+  {key:'corr', start:hm(14,10), end:hm(15,0)}
 ];
 
-// Administração Pública (P1 · 8 questões)
-const ADM = [
-  ["Administração Pública","1. Conceitos e princípios constitucionais"],
-  ["Administração Pública","2. Reformas administrativas no Brasil"],
-  ["Administração Pública","3. Modelos: patrimonialista, burocrático, gerencial"],
-  ["Administração Pública","4. Adm. Pública na Constituição e servidores"],
-  ["Administração Pública","5. Lei nº 9.784/1999 — processo administrativo"],
-  ["Administração Pública","6-7. Órgãos, fundos, entidades, Adm. Direta e Indireta"],
-  ["Administração Pública","8. Controle administrativo e legislativo"],
-  ["Administração Pública","9. Poderes da Administração Pública"],
-  ["Administração Pública","10. Lei Federal nº 15.388/2026 (PNE)"],
-  ["Administração Pública","11-12. Estrutura do Governo do CE e modelagem"],
-  ["Administração Pública","13-14. Código de Ética e Estatuto dos Servidores CE"]
+// Conteúdo de Matemática — 19 itens do edital, em ordem, um por bloco/dia (avança sequencialmente)
+const MATEMATICA_ITENS = [
+  "1. Fundamentos de Aritmética",
+  "2. Equações, Desigualdades e Inequações",
+  "3. Funções (lineares, quadráticas, modulares, polinomiais, log e exp)",
+  "4. Trigonometria",
+  "5. Fundamentos de Geometria (plana, espacial, analítica)",
+  "6. Sequências (Fibonacci, PA e PG)",
+  "7. Matrizes, Determinantes e Sistemas Lineares",
+  "8. Análise Combinatória",
+  "9. Grandezas e Medidas (proporcionalidade, regra de três)",
+  "10. Probabilidade e Estatística",
+  "11. Matemática Financeira",
+  "12. Cálculo Diferencial e Integral",
+  "13. Aspectos da BNCC e DCRC para Matemática",
+  "14. Planejamento de conteúdos e métodos de ensino",
+  "15. Processos de avaliação em Matemática",
+  "16. Recursos didáticos de Matemática",
+  "17. Contextos históricos e culturais no ensino da Matemática",
+  "18. Tendências em Educação Matemática",
+  "19. Educação Matemática inclusiva"
 ];
 
-// Língua Portuguesa (P1 · 8 questões)
-const PORT = [
-  ["Língua Portuguesa","1-2. Compreensão de textos e textualidade"],
-  ["Língua Portuguesa","3-4. Tipologias e gêneros textuais"],
-  ["Língua Portuguesa","5-6. Ortografia oficial e acentuação"],
-  ["Língua Portuguesa","7-8. Classes gramaticais e formação de palavras"],
-  ["Língua Portuguesa","9. Emprego do sinal de crase"],
-  ["Língua Portuguesa","10-11. Coordenação, subordinação e sintaxe"],
-  ["Língua Portuguesa","12. Pontuação"],
-  ["Língua Portuguesa","13-14. Concordância e regência"],
-  ["Língua Portuguesa","15-16. Significação das palavras e funções da linguagem"]
-];
-
-// Leitura e Interpretação de Dados e Indicadores Educacionais (P1 · 6 questões)
-const IND = [
-  ["Indicadores Educacionais","1-1.4 O que são indicadores; Inep"],
-  ["Indicadores Educacionais","2-2.4 Spaece, Saeb, Enem, Pisa"],
-  ["Indicadores Educacionais","3. Leitura de dados em formatos variados"],
-  ["Indicadores Educacionais","4. Estatística descritiva aplicada"]
-];
-
-// ===================== MONTAGEM DAS 14 SEMANAS =====================
-// Segunda e sexta: 3 blocos (13h-22h) · Terça a quinta: 2 blocos (20h-23h30)
-// Semanas 1-4: base de Matemática, P1 entra nos blocos finais de seg/sex
-// Semanas 5-8: Matemática avançada + P1 rotativo mais presente
-// Semanas 9-11: fechamento de Matemática + reforço geral P1
-// Semanas 12-13: tudo "assunto em branco" (misturado), nível difícil
-// Semana 14: reta final — revisão geral (prova-alvo 10/11)
-// Sábado e domingo: SEMPRE só o simulado da semana + correção (mesmo conteúdo os 2 dias)
-
-function pick(arr, i){ return arr[i % arr.length]; }
-
-const SEMANAS_DETALHE = {};
-
-function simDom(qtd, nivel){
-  return { sim:["Simulado da semana", qtd+" questões (P1+P2)"+(nivel?" · "+nivel:"")], cor:["Correção","caderno de erros — reveja tudo que errou no simulado"] };
+// Português — apostilas semanais 1 a 15 (uma por semana, revisitada em todo dia da semana correspondente)
+function portugueseAssunto(weekNum){
+  const idx = ((weekNum-1) % 15) + 1;
+  return "Apostila semanal "+idx+" (setores)";
 }
 
-// --- Semanas 1 a 4: fundação de Matemática ---
-let matIdx = 0;
-for(let s=1; s<=4; s++){
-  const dias = [];
-  // Segunda (3 blocos): Matemática, Matemática, P1 rotativo
-  const p1SegDia = [EDUC, ADM, PORT, IND][(s-1)%4];
-  dias.push({d:"Segunda", blocos:[pick(MAT,matIdx++), pick(MAT,matIdx++), pick(p1SegDia,(s-1)%p1SegDia.length)]});
-  // Terça, Quarta, Quinta (2 blocos): Matemática + P1 rotativo
-  ["Terça","Quarta","Quinta"].forEach((d,i)=>{
-    const bloco = [EDUC, ADM, PORT][i];
-    dias.push({d, blocos:[pick(MAT,matIdx++), pick(bloco,(s-1)%bloco.length)]});
-  });
-  // Sexta (3 blocos): Matemática, Matemática, revisão dirigida
-  dias.push({d:"Sexta", blocos:[pick(MAT,matIdx++), pick(MAT,matIdx++), ["Matemática","Revisão dirigida da semana"]]});
-  SEMANAS_DETALHE[s] = { dias, ...simDom(30+s*5, "Fácil") };
+// RLM — assuntos rotativos
+const RLM_ITENS = ["Estruturas Lógicas e Proposições","Análise Combinatória (RLM)","Probabilidade (RLM)","Sequências e Padrões","Diagramas Lógicos e Verdades/Mentiras"];
+// Atualidades — rotativo
+const ATUALIDADES_ITENS = ["Atualidades nacionais","Atualidades do Ceará","Educação — políticas públicas recentes","Atualidades internacionais"];
+
+// P1 do edital — Educação Brasileira (10 itens), Administração Pública (14 itens), Leitura e Interpretação de Dados (4 itens)
+// As três disciplinas revezam entre si a cada bloco, e dentro de cada uma os itens avançam em sequência
+const EDUC_BRASILEIRA_ITENS = [
+  "1. História da educação brasileira (Pioneiros aos dias atuais)",
+  "1.1-1.4 LDB 9.394/96; Leis 10.639/03 e 11.645/08; Planos Nacionais de Educação",
+  "2. Estrutura e funcionamento da educação básica",
+  "2.1-2.3 Tendências pedagógicas; gestão democrática; Projeto Político Pedagógico",
+  "3. A didática e o processo de ensino e aprendizagem",
+  "3.1-3.4 Organização didática; sala de aula; planejamento de curso/unidade/aula",
+  "4. Principais teorias da aprendizagem",
+  "4.1-4.4 Inatismo, behaviorismo, cognitivismo; temas contemporâneos (bullying etc.)",
+  "5. BNCC — fundamentos, ensino médio, organização curricular",
+  "6. Professor: formação e profissão",
+  "7. Educação Integral em Tempo Integral no Ensino Médio",
+  "8. Avaliações externas em larga escala (Spaece, Saeb, Pisa)",
+  "9. Políticas de equidade no PNE 2026-2036",
+  "10. Documento Curricular Referencial do Ceará (DCRC) — Ensino Médio"
+];
+const ADM_PUBLICA_ITENS = [
+  "1. Administração Pública: conceitos, princípios constitucionais e legais",
+  "2. Evolução histórica das reformas administrativas no Brasil",
+  "3. Modelos de Administração Pública: patrimonialista, burocrático, gerencial",
+  "4. Administração Pública na CF atual: disposições gerais e servidores públicos",
+  "5. Processo administrativo federal — Lei nº 9.784/1999",
+  "6. Órgãos, fundos e entidades: diferenças",
+  "7. Administração Direta e Indireta: características e entidades",
+  "8. Controle da Administração Pública: administrativo e legislativo",
+  "9. Poderes da Administração: vinculado, discricionário, normativo, hierárquico, disciplinar, de polícia",
+  "10. Plano Nacional de Educação — Lei Federal nº 15.388/2026",
+  "11. Estrutura Organizacional do Governo do Ceará — Modelo de Gestão",
+  "12. Guia de Modelagem de Estrutura Organizacional (2ª ed., 2021)",
+  "13. Código de Ética e Conduta da Adm. Pública do Ceará",
+  "14. Estatuto dos Servidores do Estado do Ceará"
+];
+const LEITURA_DADOS_ITENS = [
+  "1. Indicadores educacionais: o que são e para que servem",
+  "1.1-1.4 Indicadores e índices em política educacional; indicadores do Inep",
+  "2. Indicadores de desempenho: Spaece, Saeb, Enem, Pisa",
+  "3. Leitura e interpretação de dados em formatos variados",
+  "4. Resolução de problemas com estatísticas descritivas"
+];
+const P1_BLOCOS = [
+  {nome:"Educação Brasileira", itens:EDUC_BRASILEIRA_ITENS},
+  {nome:"Administração Pública", itens:ADM_PUBLICA_ITENS},
+  {nome:"Leitura e Interpretação de Dados", itens:LEITURA_DADOS_ITENS}
+];
+
+function p1ItemForGlobalCounter(globalCounter){
+  // revezamento round-robin entre as 3 disciplinas; dentro de cada uma, avança sequencialmente
+  const discIdx = globalCounter % 3;
+  const disc = P1_BLOCOS[discIdx];
+  const voltas = Math.floor(globalCounter / 3);
+  const itemIdx = voltas % disc.itens.length;
+  return [disc.nome, disc.itens[itemIdx]];
 }
 
-// --- Semanas 5 a 8: Matemática avançada + P1 mais presente ---
-matIdx = 11;
-const p1Rot = [EDUC, ADM, PORT, IND];
-let p1Ptrs = [0,0,0,0];
-for(let s=5; s<=8; s++){
-  const dias = [];
-  dias.push({d:"Segunda", blocos:[pick(MAT,matIdx++), pick(MAT,matIdx++), pick(p1Rot[0],p1Ptrs[0]++)]});
-  ["Terça","Quarta","Quinta"].forEach((d,i)=>{
-    const bloco = p1Rot[(i+1)%4];
-    const idx = (i+1)%4;
-    dias.push({d, blocos:[pick(MAT,matIdx++), pick(bloco,p1Ptrs[idx]++)]});
-  });
-  dias.push({d:"Sexta", blocos:[pick(MAT,matIdx++), pick(p1Rot[2],p1Ptrs[2]++), ["Matemática","Revisão dirigida da semana"]]});
-  SEMANAS_DETALHE[s] = { dias, ...simDom(50, "Médio") };
+function itemAtIndex(arr, weekNum, dayOffset){
+  const idx = (weekNum-1 + (dayOffset||0)) % arr.length;
+  return arr[idx];
 }
 
-// --- Semanas 9 a 11: fechamento de Matemática + reforço geral P1 ---
-for(let s=9; s<=11; s++){
-  const dias = [];
-  dias.push({d:"Segunda", blocos:[pick(MAT,matIdx++), ["Matemática","Assunto em branco (todos misturados)"], pick(p1Rot[0],p1Ptrs[0]++ % p1Rot[0].length)]});
-  ["Terça","Quarta","Quinta"].forEach((d,i)=>{
-    const idx = (i+1)%4;
-    dias.push({d, blocos:[pick(MAT,matIdx++), pick(p1Rot[idx],p1Ptrs[idx]++ % p1Rot[idx].length)]});
-  });
-  dias.push({d:"Sexta", blocos:[["Matemática","Assunto em branco (todos misturados)"], pick(p1Rot[3],p1Ptrs[3]++ % p1Rot[3].length), ["Matemática","Revisão dirigida da semana"]]});
-  SEMANAS_DETALHE[s] = { dias, ...simDom(60, "Médio/Difícil") };
+function mathItemForWeekDay(weekNum, dayCounter){
+  // dayCounter é um contador global de "blocos de matemática" já percorridos, avançando 1 por dia (seg a dom = 7 blocos/semana)
+  const idx = dayCounter % MATEMATICA_ITENS.length;
+  return MATEMATICA_ITENS[idx];
 }
 
-// --- Semana 12: tudo misturado, nível difícil (última semana antes da reta final) ---
-{
-  const s = 12;
-  const dias = [];
-  dias.push({d:"Segunda", blocos:[["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Disciplina mais fraca","revisão dirigida · Difícil"]]});
-  ["Terça","Quarta","Quinta"].forEach(d=>{
-    dias.push({d, blocos:[["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Disciplina mais fraca","revisão dirigida · Difícil"]]});
-  });
-  dias.push({d:"Sexta", blocos:[["Matemática","Assunto em branco (todos misturados) · Difícil"], ["Disciplina mais fraca","revisão dirigida · Difícil"], ["Matemática","Revisão geral da semana"]]});
-  SEMANAS_DETALHE[s] = { dias, ...simDom(80, "Difícil") };
-}
-
-// --- Semana 13: reta final — prova-alvo 10/11/2026 (terça-feira, dentro desta semana) ---
-SEMANAS_DETALHE[13] = {
-  dias:[
-    {d:"Segunda (09/11)", blocos:[["Matemática","Revisão relâmpago: geometria + funções"], ["Matemática","Revisão relâmpago: financeira + estatística"], ["Língua Portuguesa","Revisão relâmpago: gramática"]]},
-    {d:"Terça (10/11) · DIA DA PROVA-ALVO", blocos:[["Revisão leve","reler caderno de erros, sem questão nova"], ["Descanso","chegar descansado — sem estudo pesado"]]},
-    {d:"Quarta", blocos:[["Matemática","Revisão: o que errou nos simulados"], ["Administração Pública","Revisão: legislação específica do CE"]]},
-    {d:"Quinta", blocos:[["Matemática","Revisão: estatística, probabilidade, financeira"], ["Educação Brasileira","Revisão: BNCC e avaliações externas"]]},
-    {d:"Sexta", blocos:[["Matemática","Revisão final: tudo misturado"], ["Indicadores Educacionais","Revisão final: Spaece, Saeb, Pisa"], ["Matemática","Revisão geral da semana"]]}
-  ],
-  sim:["Simulado completo","80 questões, tempo real (P1+P2)"],
-  cor:["Correção","classificação de erro — últimos ajustes antes da prova"]
-};
-
-function weekData(n){ return SEMANAS_DETALHE[n]; }
-function cicloOf(n){ return CICLOS.find(c => n>=c.faixa[0] && n<=c.faixa[1]) || CICLOS[0]; }
-
-let state = {currentWeek:1, viewWeek:1, done:{}, notas:{}, activeTab:'agora', startMonday: null};
+let state = {currentWeek:1, viewWeek:1, done:{}, activeTab:'agora', startMonday: null};
 try{
-  const saved = localStorage.getItem('seduc-mat-tracker-v3');
+  const saved = localStorage.getItem('seduc-tracker-v2');
   if (saved) state = Object.assign(state, JSON.parse(saved));
 }catch(e){}
 
-// Segunda-feira de referência da semana 1 = 17/08/2026 (fixo, não recalculado a partir de "hoje")
-if(!state.startMonday){
-  state.startMonday = new Date(2026,7,17,0,0,0,0).getTime(); // mês 7 = agosto (0-indexed)
-}
+// Segunda-feira fixa de início do ciclo: 10/08/2026 (conforme definido)
+const CICLO_INICIO = new Date(2026, 7, 24, 0, 0, 0, 0).getTime();
+state.startMonday = CICLO_INICIO;
 
 function persist(){
-  try{ localStorage.setItem('seduc-mat-tracker-v3', JSON.stringify(state)); }catch(e){}
-}
-
-// dow: 1=seg...5=sex. Segunda e sexta têm 3 blocos; terça/quarta/quinta têm 2.
-function scheduleForDow(dow){
-  return (dow===1 || dow===5) ? SCHED_SEG_SEX : SCHED_TER_QUI;
-}
-
-function taskKeys(n){
-  const wd = weekData(n);
-  const keys = [];
-  wd.dias.forEach((dia,i)=>{ dia.blocos.forEach((_,bi)=>keys.push(n+'-dia'+i+'-blk'+bi)); });
-  keys.push(n+'-sab-sim'); keys.push(n+'-sab-cor');
-  keys.push(n+'-dom-sim'); keys.push(n+'-dom-cor');
-  return keys;
-}
-function weekProgress(n){
-  const keys = taskKeys(n);
-  const doneCt = keys.filter(k=>state.done[k]).length;
-  return {doneCt, total:keys.length};
-}
-function overallProgress(){
-  let d=0,t=0;
-  for(let n=1;n<=TOTAL_SEMANAS;n++){ const p=weekProgress(n); d+=p.doneCt; t+=p.total; }
-  return {d,t,pct:Math.round(d/t*100)};
-}
-function materiaProgress(materiaLabel){
-  let d=0,t=0;
-  for(let n=1;n<=TOTAL_SEMANAS;n++){
-    const wd = weekData(n);
-    wd.dias.forEach((dia,i)=>{
-      dia.blocos.forEach((item,bi)=>{
-        if(item[0]===materiaLabel){ t++; if(state.done[n+'-dia'+i+'-blk'+bi]) d++; }
-      });
-    });
-    if(wd.sim[0]===materiaLabel){ t+=2; if(state.done[n+'-sab-sim']) d++; if(state.done[n+'-dom-sim']) d++; }
-    if(wd.cor[0]===materiaLabel){ t+=2; if(state.done[n+'-sab-cor']) d++; if(state.done[n+'-dom-cor']) d++; }
-  }
-  return {d,t};
-}
-
-// Calcula em que semana/dia/bloco estamos AGORA, com base no relógio real
-function getNowContext(){
-  const now = new Date();
-  const nowMin = now.getHours()*60 + now.getMinutes();
-  const dow = now.getDay(); // 0=dom...6=sab
-
-  const msSinceMonday = now.getTime() - state.startMonday;
-  const weekIndex = Math.floor(msSinceMonday / (7*24*60*60*1000)) + 1;
-  const forcedEnd = weekIndex > TOTAL_SEMANAS;
-  const weekNum = Math.max(1, Math.min(TOTAL_SEMANAS, weekIndex));
-
-  const wd = weekData(weekNum);
-  let dayType, schedule, items, dayLabel;
-
-  if(dow>=1 && dow<=5){
-    dayType='semana';
-    schedule=scheduleForDow(dow);
-    const diaObj = wd.dias[dow-1];
-    items = diaObj.blocos;
-    dayLabel = diaObj.d;
-  } else if(dow===6){
-    dayType='sab'; schedule=SCHED_FDS; items={sim:wd.sim, cor:wd.cor}; dayLabel='Sábado';
-  } else {
-    dayType='dom'; schedule=SCHED_FDS; items={sim:wd.sim, cor:wd.cor}; dayLabel='Domingo';
-  }
-
-  let active = null, upNext = null;
-  for(let i=0;i<schedule.length;i++){
-    const s = schedule[i];
-    if(nowMin>=s.start && nowMin<s.end){ active = {slot:s, idx:i}; break; }
-  }
-  if(!active){
-    for(let i=0;i<schedule.length;i++){
-      if(schedule[i].start > nowMin){ upNext = schedule[i]; break; }
-    }
-  }
-
-  return {weekNum, dow, dayType, schedule, items, dayLabel, active, upNext, nowMin, forcedEnd};
+  try{ localStorage.setItem('seduc-tracker-v2', JSON.stringify(state)); }catch(e){}
 }
 
 function minToStr(m){
@@ -583,29 +317,85 @@ function minToStr(m){
   return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');
 }
 
-function keyForSlot(dayType, dow, slotKey, weekNum){
-  const n = weekNum;
-  if(dayType==='semana'){
-    const diaIdx = dow-1;
-    const blkIdx = parseInt(slotKey.replace('b',''),10)-1; // b1->0, b2->1, b3->2
-    return n+'-dia'+diaIdx+'-blk'+blkIdx;
-  } else {
-    const prefix = dayType==='sab' ? 'sab' : 'dom';
-    if(slotKey==='sim') return n+'-'+prefix+'-sim';
-    if(slotKey==='cor') return n+'-'+prefix+'-cor';
-    return null;
-  }
+// Monta os itens (Disciplina, Assunto) de cada slot para um dado dow e semana
+function buildDayItems(weekNum, dow){
+  const globalDayCounter = (weekNum-1)*7 + dow; // dow: 0=dom..6=sab, usado soh p/ variar item de mat
+  const port = ["Língua Portuguesa", portugueseAssunto(weekNum)];
+  const mat = ["Matemática", mathItemForWeekDay(weekNum, globalDayCounter)];
+  const rlm = ["Raciocínio Lógico-Matemático", itemAtIndex(RLM_ITENS, weekNum, dow)];
+  const atual = ["Atualidades", itemAtIndex(ATUALIDADES_ITENS, weekNum, dow)];
+  const red = ["Redação", "Produção textual (tema livre / edital)"];
+  const fac = ["Faculdade", "Disciplinas do semestre"];
+  const sim = ["Simulado", "Resolução de prova completa (P1 + P2)"];
+  const corr = ["Correção", "Revisão de erros do simulado"];
+  const p1 = p1ItemForGlobalCounter(globalDayCounter);
+  return {port, mat, rlm, atual, red, fac, sim, corr, p1};
 }
 
-function itemForSlot(items, dayType, slotKey){
-  if(dayType==='semana'){
-    const blkIdx = parseInt(slotKey.replace('b',''),10)-1;
-    return items[blkIdx] || null;
-  } else {
-    if(slotKey==='sim') return items.sim;
-    if(slotKey==='cor') return items.cor;
-    return null;
+function scheduleForDow(dow){
+  if(dow===1 || dow===5) return SCHED_SEG_SEX_LONGO; // seg, sex
+  if(dow===2) return SCHED_TERCA;
+  if(dow===3) return SCHED_QUARTA;
+  if(dow===4) return SCHED_QUINTA;
+  if(dow===6) return SCHED_SABADO;
+  return SCHED_DOMINGO; // 0 = domingo
+}
+
+function itemForKey(items, key){
+  const map = {port:items.port, mat:items.mat, rlm:items.rlm, atual:items.atual, red:items.red, fac:items.fac, sim:items.sim, corr:items.corr, p1:items.p1};
+  return map[key] || null;
+}
+
+function dayLabelFor(dow){
+  return ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][dow];
+}
+
+function taskKeys(weekNum){
+  const keys = [];
+  for(let dow=1; dow<=6; dow++){ // seg a sab
+    const sched = scheduleForDow(dow);
+    sched.forEach(s=>{ if(!s.label) keys.push(weekNum+'-d'+dow+'-'+s.key); });
   }
+  const schedDom = scheduleForDow(0);
+  schedDom.forEach(s=>{ if(!s.label) keys.push(weekNum+'-d0-'+s.key); });
+  return keys;
+}
+
+function weekProgress(weekNum){
+  const keys = taskKeys(weekNum);
+  const doneCt = keys.filter(k=>state.done[k]).length;
+  return {doneCt, total:keys.length};
+}
+function overallProgress(){
+  let d=0,t=0;
+  for(let n=1;n<=14;n++){ const p=weekProgress(n); d+=p.doneCt; t+=p.total; }
+  return {d,t,pct: t? Math.round(d/t*100):0};
+}
+
+function getNowContext(){
+  const now = new Date();
+  const nowMin = now.getHours()*60 + now.getMinutes();
+  const dow = now.getDay();
+
+  const msSinceMonday = now.getTime() - state.startMonday;
+  const weekIndex = Math.floor(msSinceMonday / (7*24*60*60*1000)) + 1;
+  const weekNum = Math.max(1, Math.min(14, weekIndex));
+
+  const schedule = scheduleForDow(dow);
+  const items = buildDayItems(weekNum, dow);
+  const dayLabel = dayLabelFor(dow);
+
+  let active=null, upNext=null;
+  for(let i=0;i<schedule.length;i++){
+    const s = schedule[i];
+    if(nowMin>=s.start && nowMin<s.end){ active={slot:s}; break; }
+  }
+  if(!active){
+    for(let i=0;i<schedule.length;i++){
+      if(schedule[i].start>nowMin){ upNext=schedule[i]; break; }
+    }
+  }
+  return {weekNum, dow, schedule, items, dayLabel, active, upNext, nowMin};
 }
 
 function updateClock(){
@@ -615,40 +405,28 @@ function updateClock(){
     String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
 }
 
-function diasAteProva(){
-  const now = new Date();
-  const alvo = new Date(2026,10,10,0,0,0,0); // 10/11/2026
-  const diff = Math.ceil((alvo - now) / (1000*60*60*24));
-  return diff;
-}
+function keyFor(weekNum, dow, slotKey){ return weekNum+'-d'+dow+'-'+slotKey; }
 
 function renderAgora(){
   const ctx = getNowContext();
   const container = document.getElementById('content');
   let html = '';
-
   const wp = weekProgress(ctx.weekNum);
-  const dias = diasAteProva();
 
-  html += '<div class="countdown-strip"><span>Corte-alvo: '+DATA_LIMITE+'</span><span>'+(dias>=0? dias+' dias restantes' : 'período encerrado')+'</span></div>';
-
-  if(ctx.forcedEnd){
-    html += '<div class="now-card"><div class="when">ciclo de 14 semanas encerrado</div><div class="status-tag rest">fim do plano</div><div class="rest-msg">Chegou ao fim do cronograma</div><div class="rest-sub">Use a aba Semana para revisar qualquer bloco pendente antes da prova.</div></div>';
-  } else if(ctx.active){
+  if(ctx.active){
     const slot = ctx.active.slot;
     if(slot.label){
       html += '<div class="now-card">';
       html += '<div class="when">'+ctx.dayLabel+' · agora</div>';
       html += '<div class="status-tag rest">pausa</div>';
       html += '<div class="rest-msg">'+slot.label+'</div>';
-      html += '<div class="rest-sub">Volta '+minToStr(slot.end)+'. Aproveita pra levantar, beber água, esfriar a cabeça.</div>';
+      html += '<div class="rest-sub">Volta '+minToStr(slot.end)+'.</div>';
       html += '</div>';
     } else {
-      const key = keyForSlot(ctx.dayType, ctx.dow, slot.key, ctx.weekNum);
-      const item = itemForSlot(ctx.items, ctx.dayType, slot.key);
-      const isDone = key && state.done[key];
+      const key = keyFor(ctx.weekNum, ctx.dow, slot.key);
+      const item = itemForKey(ctx.items, slot.key);
+      const isDone = state.done[key];
       const pctThrough = Math.round((ctx.nowMin-slot.start)/(slot.end-slot.start)*100);
-
       html += '<div class="now-card">';
       html += '<div class="when">'+ctx.dayLabel+' · bloco em andamento</div>';
       html += '<div class="status-tag active">'+(isDone?'concluído':'estudando agora')+'</div>';
@@ -659,9 +437,9 @@ function renderAgora(){
       html += '</div>';
     }
   } else if(ctx.upNext){
-    const item = itemForSlot(ctx.items, ctx.dayType, ctx.upNext.key);
+    const item = ctx.upNext.label ? null : itemForKey(ctx.items, ctx.upNext.key);
     html += '<div class="now-card">';
-    html += '<div class="when">'+ctx.dayLabel+' · fora do horário de estudo</div>';
+    html += '<div class="when">'+ctx.dayLabel+' · fora do horário</div>';
     html += '<div class="status-tag next">próximo bloco</div>';
     if(ctx.upNext.label){
       html += '<div class="rest-msg">'+ctx.upNext.label+'</div>';
@@ -669,7 +447,7 @@ function renderAgora(){
     } else if(item){
       html += '<div class="now-disc">'+item[0]+'</div>';
       html += '<div class="now-assunto">→ '+item[1]+'</div>';
-      html += '<div class="rest-sub">Começa às '+minToStr(ctx.upNext.start)+'. Ainda não chegou a hora — aproveita pra descansar.</div>';
+      html += '<div class="rest-sub">Começa às '+minToStr(ctx.upNext.start)+'.</div>';
     }
     html += '</div>';
   } else {
@@ -677,33 +455,29 @@ function renderAgora(){
     html += '<div class="when">'+ctx.dayLabel+'</div>';
     html += '<div class="status-tag rest">dia livre</div>';
     html += '<div class="rest-msg">Sem bloco de estudo agora</div>';
-    html += '<div class="rest-sub">O expediente de estudo de hoje já terminou ou ainda não começou. Descanse tranquilo — amanhã tem mais.</div>';
+    html += '<div class="rest-sub">O expediente de hoje já terminou ou ainda não começou. Descanse.</div>';
     html += '</div>';
   }
 
-  html += '<div class="up-next"><div class="label">blocos de hoje</div>';
-  html += '<div class="today-strip">';
+  html += '<div class="up-next"><div class="label">blocos de hoje</div><div class="today-strip">';
   ctx.schedule.forEach(s=>{
     const isNowSlot = ctx.nowMin>=s.start && ctx.nowMin<s.end;
     let label, done=false;
-    if(s.label){
-      label = s.label;
-    } else {
-      const key = keyForSlot(ctx.dayType, ctx.dow, s.key, ctx.weekNum);
-      const item = itemForSlot(ctx.items, ctx.dayType, s.key);
+    if(s.label){ label = s.label; }
+    else {
+      const key = keyFor(ctx.weekNum, ctx.dow, s.key);
+      const item = itemForKey(ctx.items, s.key);
       label = item ? item[0] : '';
-      done = key && state.done[key];
+      done = state.done[key];
     }
     html += '<div class="today-block-chip'+(done?' done':'')+(isNowSlot?' current':'')+'">';
     html += '<div class="cb-time">'+minToStr(s.start)+'–'+minToStr(s.end)+'</div>';
-    html += '<div class="cb-disc">'+label+'</div>';
-    html += '</div>';
+    html += '<div class="cb-disc">'+label+'</div></div>';
   });
   html += '</div></div>';
 
-  html += '<div class="week-progress-mini"><span class="wp-label">Semana '+ctx.weekNum+' de '+TOTAL_SEMANAS+'</span><span class="wp-value">'+wp.doneCt+'/'+wp.total+'</span></div>';
-
-  html += '<div class="filters-note">Nos filtros do app, preencha só <strong>Disciplina</strong> e <strong>Assunto</strong> — deixe Banca, Instituição, Cargo, Ano, Carreira, Área de formação e Escolaridade em branco por enquanto. Banca da SEDUC-CE é a CEV/UECE.</div>';
+  html += '<div class="week-progress-mini"><span class="wp-label">Semana '+ctx.weekNum+' de 14</span><span class="wp-value">'+wp.doneCt+'/'+wp.total+'</span></div>';
+  html += '<div class="filters-note">Sábado e domingo são de resolução de provas completas (simulado + correção) — sem teoria nova. Faculdade entra dentro da mesma janela de horário, não é tempo extra.</div>';
 
   container.innerHTML = html;
 
@@ -711,12 +485,7 @@ function renderAgora(){
   if(btn){
     btn.addEventListener('click', ()=>{
       const key = btn.getAttribute('data-key');
-      if(!key) return;
       state.done[key] = true;
-      const p = weekProgress(ctx.weekNum);
-      if(p.doneCt === p.total && state.currentWeek === ctx.weekNum && ctx.weekNum < TOTAL_SEMANAS){
-        state.currentWeek = ctx.weekNum+1;
-      }
       persist();
       renderAgora();
     });
@@ -726,24 +495,14 @@ function renderAgora(){
 function taskRow(key, label, time){
   const checked = !!state.done[key];
   return '<div class="task-row'+(checked?' checked':'')+'" data-key="'+key+'">'
-    +'<div class="task-check"><svg viewBox="0 0 24 24" fill="none" stroke="#12141a" stroke-width="3" stroke-linecap="round"><path d="M4 12l6 6L20 6"/></svg></div>'
-    +'<div class="task-content">'
-    +'<span class="task-time">'+time+'</span>'
-    +'<div class="task-filter-line"><span class="disc">'+label[0]+'</span><span class="task-arrow">→</span>'+label[1]+'</div>'
-    +'</div></div>';
+    +'<div class="task-check"><svg viewBox="0 0 24 24" fill="none" stroke="#12140f" stroke-width="3" stroke-linecap="round"><path d="M4 12l6 6L20 6"/></svg></div>'
+    +'<div class="task-content"><span class="task-time">'+time+'</span>'
+    +'<div class="task-filter-line"><span class="disc">'+label[0]+'</span><span class="task-arrow">→</span>'+label[1]+'</div></div></div>';
 }
-
-function horariosDia(dow){
-  return scheduleForDow(dow).filter(s=>!s.label).map(s=>minToStr(s.start)+' – '+minToStr(s.end));
-}
-const DIA_SPAN = {1:"13:00 – 22:00", 2:"20:00 – 23:30", 3:"20:00 – 23:30", 4:"20:00 – 23:30", 5:"13:00 – 22:00"};
-const H_SIM = minToStr(SCHED_FDS[0].start)+' – '+minToStr(SCHED_FDS[0].end);
-const H_COR = minToStr(SCHED_FDS[2].start)+' – '+minToStr(SCHED_FDS[2].end);
 
 function renderSemana(){
   const n = state.viewWeek;
-  const wd = weekData(n);
-  const ciclo = cicloOf(n);
+  const ciclo = CICLOS[0];
   const prog = weekProgress(n);
   const container = document.getElementById('content');
 
@@ -751,37 +510,43 @@ function renderSemana(){
   html += '<div class="week-nav-header">';
   html += '<button class="wk-arrow" id="wk-prev" '+(n<=1?'disabled':'')+'>‹</button>';
   html += '<div style="text-align:center;"><span class="cycle-tag" style="background:'+ciclo.cor+'22; color:'+ciclo.cor+';">'+ciclo.nome+'</span><h2>Semana '+n+'</h2></div>';
-  html += '<button class="wk-arrow" id="wk-next" '+(n>=TOTAL_SEMANAS?'disabled':'')+'>›</button>';
+  html += '<button class="wk-arrow" id="wk-next" '+(n>=14?'disabled':'')+'>›</button>';
   html += '</div>';
   html += '<div class="week-progress-mini" style="margin-top:0; margin-bottom:20px;"><span class="wp-label">Blocos concluídos</span><span class="wp-value">'+prog.doneCt+'/'+prog.total+'</span></div>';
 
-  wd.dias.forEach((dia,i)=>{
-    const dow = i+1; // 0=segunda...4=sexta -> dow 1..5
-    const horarios = horariosDia(dow);
-    const schedule = scheduleForDow(dow);
-    html += '<div class="day-block">';
-    html += '<div class="day-label"><span>'+dia.d+'</span><span class="day-span">'+DIA_SPAN[dow]+'</span></div>';
-    let hIdx = 0;
-    schedule.forEach((s,si)=>{
+  for(let dow=1; dow<=6; dow++){
+    const sched = scheduleForDow(dow);
+    const items = buildDayItems(n, dow);
+    const totalMin = sched[sched.length-1].end - sched[0].start;
+    html += '<div class="day-block"><div class="day-label"><span>'+dayLabelFor(dow)+'</span><span class="day-span">'+minToStr(sched[0].start)+' – '+minToStr(sched[sched.length-1].end)+'</span></div>';
+    sched.forEach(s=>{
       if(s.label){
-        html += '<div class="interval-hint">'+minToStr(s.start)+' – '+minToStr(s.end)+' · '+s.label+'</div>';
+        html += '<div style="margin:2px 0 8px 30px; color:var(--text-muted); font-family:JetBrains Mono, monospace; font-size:11px;">'+minToStr(s.start)+' – '+minToStr(s.end)+' · '+s.label+'</div>';
       } else {
-        html += taskRow(n+'-dia'+i+'-blk'+hIdx, dia.blocos[hIdx], horarios[hIdx]);
-        hIdx++;
+        const key = keyFor(n, dow, s.key);
+        const item = itemForKey(items, s.key);
+        html += taskRow(key, item, minToStr(s.start)+' – '+minToStr(s.end));
       }
     });
     html += '</div>';
-  });
+  }
 
-  [['Sábado','sab'],['Domingo','dom']].forEach(([nome,prefix])=>{
-    html += '<div class="day-block"><div class="day-label"><span>'+nome+'</span><span class="day-span">14:00 – 19:30</span></div>';
-    html += taskRow(n+'-'+prefix+'-sim', wd.sim, H_SIM);
-    html += '<div class="interval-hint">17:00 – 17:30 · Descanso</div>';
-    html += taskRow(n+'-'+prefix+'-cor', wd.cor, H_COR);
-    html += '</div>';
+  // Domingo
+  const schedDom = scheduleForDow(0);
+  const itemsDom = buildDayItems(n, 0);
+  html += '<div class="day-block"><div class="day-label"><span>Domingo</span><span class="day-span">'+minToStr(schedDom[0].start)+' – '+minToStr(schedDom[schedDom.length-1].end)+'</span></div>';
+  schedDom.forEach(s=>{
+    if(s.label){
+      html += '<div style="margin:2px 0 8px 30px; color:var(--text-muted); font-family:JetBrains Mono, monospace; font-size:11px;">'+minToStr(s.start)+' – '+minToStr(s.end)+' · '+s.label+'</div>';
+    } else {
+      const key = keyFor(n, 0, s.key);
+      const item = itemForKey(itemsDom, s.key);
+      html += taskRow(key, item, minToStr(s.start)+' – '+minToStr(s.end));
+    }
   });
+  html += '</div>';
 
-  html += '<div class="filters-note">Quando o cartão mostra <strong>"Assunto em branco"</strong>, deixe o campo Assunto vazio no app — ele sorteia questões de qualquer assunto daquela disciplina, misturado. Quando mostra um nome específico, filtre só por ele. Banca da SEDUC-CE é a CEV/UECE.</div>';
+  html += '<div class="filters-note">Matemática avança sequencialmente pelos 19 itens do edital a cada bloco. Português segue a apostila semanal correspondente à semana atual (1 a 15, depois reinicia). O bloco "P1" reveza entre Educação Brasileira, Administração Pública e Leitura/Interpretação de Dados — dentro de cada uma, os itens do edital avançam em sequência. RLM e Atualidades são reforço extra (fora do edital oficial) e revezam entre os assuntos-base.</div>';
 
   container.innerHTML = html;
 
@@ -789,12 +554,6 @@ function renderSemana(){
     row.addEventListener('click', ()=>{
       const key = row.getAttribute('data-key');
       state.done[key] = !state.done[key];
-      if(state.done[key]){
-        const p = weekProgress(n);
-        if(p.doneCt === p.total && state.currentWeek === n && n < TOTAL_SEMANAS){
-          state.currentWeek = n+1;
-        }
-      }
       persist();
       renderSemana();
     });
@@ -802,218 +561,61 @@ function renderSemana(){
   const prevBtn = document.getElementById('wk-prev');
   const nextBtn = document.getElementById('wk-next');
   if(prevBtn) prevBtn.addEventListener('click', ()=>{ if(n>1){ state.viewWeek=n-1; persist(); renderSemana(); }});
-  if(nextBtn) nextBtn.addEventListener('click', ()=>{ if(n<TOTAL_SEMANAS){ state.viewWeek=n+1; persist(); renderSemana(); }});
+  if(nextBtn) nextBtn.addEventListener('click', ()=>{ if(n<14){ state.viewWeek=n+1; persist(); renderSemana(); }});
 }
 
-function qtdQuestoesSemana(wd){
-  // wd.sim[1] é tipo "35 questões (P1+P2) · Fácil" — extrai o número
-  const m = wd.sim[1].match(/(\d+)/);
-  return m ? parseInt(m[1],10) : 0;
-}
-
-function renderNotas(){
-  const container = document.getElementById('content');
-  const ctxNow = getNowContext();
-  let html = '';
-
-  html += '<div class="notas-header"><h2>Notas dos simulados</h2><div class="sub">Registre os acertos do simulado de sábado e domingo de cada semana, até '+DATA_LIMITE+'.</div></div>';
-
-  // resumo geral
-  let totalAcertos=0, totalQuestoes=0, semanasComNota=0;
-  for(let n=1;n<=TOTAL_SEMANAS;n++){
-    const wd = weekData(n);
-    const qtd = qtdQuestoesSemana(wd);
-    ['sab','dom'].forEach(prefix=>{
-      const v = state.notas[n+'-'+prefix];
-      if(v!==undefined && v!==null && v!==''){
-        totalAcertos += Number(v); totalQuestoes += qtd; semanasComNota++;
-      }
-    });
-  }
-  const mediaPct = totalQuestoes>0 ? Math.round(totalAcertos/totalQuestoes*100) : 0;
-
-  html += '<div class="notas-resumo">';
-  html += '<div class="metric-card"><div class="m-label">Simulados registrados</div><div class="m-value">'+semanasComNota+'</div><div class="m-sub">de '+(TOTAL_SEMANAS*2)+' no total</div></div>';
-  html += '<div class="metric-card"><div class="m-label">Média geral de acerto</div><div class="m-value">'+(totalQuestoes>0? mediaPct+'%':'—')+'</div><div class="m-sub">'+totalAcertos+' de '+totalQuestoes+' questões</div></div>';
-  html += '</div>';
-
-  for(let n=1;n<=TOTAL_SEMANAS;n++){
-    const wd = weekData(n);
-    const qtd = qtdQuestoesSemana(wd);
-    const isCurrent = n===ctxNow.weekNum;
-    html += '<div class="notas-week-row'+(isCurrent?' current':'')+'">';
-    html += '<div class="notas-week-top"><span class="nw-title">Semana '+n+'</span><span class="nw-tag">'+qtd+' questões cada</span></div>';
-    html += '<div class="notas-inputs">';
-    ['sab','dom'].forEach(prefix=>{
-      const label = prefix==='sab' ? 'Sábado' : 'Domingo';
-      const val = state.notas[n+'-'+prefix];
-      const valAttr = (val!==undefined && val!==null) ? val : '';
-      let pctHtml = '';
-      if(valAttr!=='' && qtd>0){
-        const pct = Math.round(Number(valAttr)/qtd*100);
-        const cls = pct>=60 ? 'good' : (pct<40 ? 'bad' : '');
-        pctHtml = '<div class="notas-pct '+cls+'">'+pct+'% de acerto</div>';
-      }
-      html += '<div class="notas-field"><label>'+label+'</label><div class="input-row">'
-        +'<input type="number" min="0" max="'+qtd+'" inputmode="numeric" placeholder="0" value="'+valAttr+'" data-notakey="'+n+'-'+prefix+'" data-qtd="'+qtd+'">'
-        +'<span class="of-total">/ '+qtd+'</span></div>'+pctHtml+'</div>';
-    });
-    html += '</div></div>';
-  }
-
-  container.innerHTML = html;
-
-  document.querySelectorAll('input[data-notakey]').forEach(input=>{
-    input.addEventListener('change', ()=>{
-      const key = input.getAttribute('data-notakey');
-      const qtd = Number(input.getAttribute('data-qtd'));
-      let v = input.value;
-      if(v===''){ delete state.notas[key]; }
-      else{
-        let num = Math.max(0, Math.min(qtd, Math.round(Number(v))));
-        state.notas[key] = num;
-      }
-      persist();
-      renderNotas();
-    });
-  });
-}
-
-let chartInstance1 = null, chartInstance2 = null, chartInstance3 = null;
-
-function notasStats(){
-  const porSemana = []; // {n, sab, dom, mediaPct, qtd}
-  let melhor=null, pior=null;
-  let totalAcertos=0, totalQuestoes=0, registros=0;
-  let ultimasNotas = []; // sequência cronológica de % pra tendência
-  for(let n=1;n<=TOTAL_SEMANAS;n++){
-    const wd = weekData(n);
-    const qtd = qtdQuestoesSemana(wd);
-    const sab = state.notas[n+'-sab'];
-    const dom = state.notas[n+'-dom'];
-    let semanaAcertos=0, semanaQtd=0;
-    if(sab!==undefined){ semanaAcertos+=Number(sab); semanaQtd+=qtd; totalAcertos+=Number(sab); totalQuestoes+=qtd; registros++; ultimasNotas.push({n,dia:'Sáb',pct:Math.round(sab/qtd*100)}); }
-    if(dom!==undefined){ semanaAcertos+=Number(dom); semanaQtd+=qtd; totalAcertos+=Number(dom); totalQuestoes+=qtd; registros++; ultimasNotas.push({n,dia:'Dom',pct:Math.round(dom/qtd*100)}); }
-    const mediaPct = semanaQtd>0 ? Math.round(semanaAcertos/semanaQtd*100) : null;
-    if(mediaPct!==null){
-      if(!melhor || mediaPct>melhor.pct) melhor = {n, pct:mediaPct};
-      if(!pior || mediaPct<pior.pct) pior = {n, pct:mediaPct};
-    }
-    porSemana.push({n, sab, dom, qtd, mediaPct});
-  }
-  // tendência: compara média das 2 últimas notas registradas vs as 2 anteriores
-  let tendencia = null;
-  if(ultimasNotas.length>=2){
-    const recentes = ultimasNotas.slice(-2);
-    const anteriores = ultimasNotas.slice(-4,-2);
-    const mediaRecente = recentes.reduce((a,b)=>a+b.pct,0)/recentes.length;
-    if(anteriores.length>0){
-      const mediaAnterior = anteriores.reduce((a,b)=>a+b.pct,0)/anteriores.length;
-      tendencia = Math.round(mediaRecente - mediaAnterior);
-    }
-  }
-  return {porSemana, melhor, pior, totalAcertos, totalQuestoes, registros, mediaGeral: totalQuestoes>0?Math.round(totalAcertos/totalQuestoes*100):null, tendencia};
-}
+let chartInstance1=null, chartInstance2=null;
 
 function renderDashboard(){
   const op = overallProgress();
-  const weeksComplete = Array.from({length:TOTAL_SEMANAS},(_,i)=>i+1).filter(n=>{
-    const p = weekProgress(n); return p.doneCt===p.total;
+  const weeksComplete = Array.from({length:14},(_,i)=>i+1).filter(n=>{
+    const p = weekProgress(n); return p.total>0 && p.doneCt===p.total;
   }).length;
-  const ns = notasStats();
 
   const container = document.getElementById('content');
   let html = '';
   html += '<div class="dash-grid">';
-  html += '<div class="metric-card"><div class="m-label">Semanas concluídas</div><div class="m-value">'+weeksComplete+'/'+TOTAL_SEMANAS+'</div><div class="m-sub">'+Math.round(weeksComplete/TOTAL_SEMANAS*100)+'% do total</div></div>';
+  html += '<div class="metric-card"><div class="m-label">Semanas concluídas</div><div class="m-value">'+weeksComplete+'/14</div><div class="m-sub">'+Math.round(weeksComplete/14*100)+'% do ciclo</div></div>';
   html += '<div class="metric-card"><div class="m-label">Blocos feitos</div><div class="m-value">'+op.d+'</div><div class="m-sub">de '+op.t+' no total</div></div>';
   html += '</div>';
-
-  // ===== Resumo de notas =====
-  html += '<div class="dash-grid">';
-  html += '<div class="metric-card"><div class="m-label">Média nos simulados</div><div class="m-value">'+(ns.mediaGeral!==null? ns.mediaGeral+'%' : '—')+'</div><div class="m-sub">'+ns.totalAcertos+' de '+ns.totalQuestoes+' questões · '+ns.registros+'/'+(TOTAL_SEMANAS*2)+' registrados</div></div>';
-  let tendHtml = '—', tendSub = 'ainda sem dados suficientes';
-  if(ns.tendencia!==null){
-    if(ns.tendencia>0){ tendHtml = '↑ +'+ns.tendencia+'pp'; tendSub = 'comparado aos 2 simulados anteriores'; }
-    else if(ns.tendencia<0){ tendHtml = '↓ '+ns.tendencia+'pp'; tendSub = 'comparado aos 2 simulados anteriores'; }
-    else { tendHtml = '→ estável'; tendSub = 'comparado aos 2 simulados anteriores'; }
-  }
-  html += '<div class="metric-card"><div class="m-label">Tendência recente</div><div class="m-value">'+tendHtml+'</div><div class="m-sub">'+tendSub+'</div></div>';
-  html += '</div>';
-
-  if(ns.melhor || ns.pior){
-    html += '<div class="dash-grid">';
-    html += '<div class="metric-card"><div class="m-label">Melhor semana</div><div class="m-value">'+(ns.melhor?ns.melhor.pct+'%':'—')+'</div><div class="m-sub">'+(ns.melhor?'Semana '+ns.melhor.n:'—')+'</div></div>';
-    html += '<div class="metric-card"><div class="m-label">Pior semana</div><div class="m-value">'+(ns.pior?ns.pior.pct+'%':'—')+'</div><div class="m-sub">'+(ns.pior?'Semana '+ns.pior.n:'—')+'</div></div>';
-    html += '</div>';
-  }
-
-  const mMat = materiaProgress('Matemática');
-  const mEduc = materiaProgress('Educação Brasileira');
-  const mAdm = materiaProgress('Administração Pública');
-  const mPort = materiaProgress('Língua Portuguesa');
-  html += '<div class="prova-mat-grid">';
-  html += '<div class="prova-mat"><div class="pm-nome">Matemática (P2 · 50q)</div><div class="pm-val">'+mMat.d+'/'+mMat.t+'</div></div>';
-  html += '<div class="prova-mat"><div class="pm-nome">Educação Brasileira (P1 · 8q)</div><div class="pm-val">'+mEduc.d+'/'+mEduc.t+'</div></div>';
-  html += '<div class="prova-mat"><div class="pm-nome">Administração Pública (P1 · 8q)</div><div class="pm-val">'+mAdm.d+'/'+mAdm.t+'</div></div>';
-  html += '<div class="prova-mat"><div class="pm-nome">Língua Portuguesa (P1 · 8q)</div><div class="pm-val">'+mPort.d+'/'+mPort.t+'</div></div>';
-  html += '</div>';
-
-  html += '<div class="chart-panel"><h3>Evolução das notas (%)</h3><div class="chart-wrap"><canvas id="notas-chart"></canvas></div></div>';
   html += '<div class="chart-panel"><h3>Progresso acumulado</h3><div class="chart-wrap"><canvas id="progress-chart"></canvas></div></div>';
   html += '<div class="chart-panel"><h3>Blocos por semana</h3><div class="chart-wrap"><canvas id="weekly-chart"></canvas></div></div>';
-  html += '<div class="chart-panel"><h3>Mapa das '+TOTAL_SEMANAS+' semanas</h3><div class="streak-row" id="streak-grid"></div></div>';
+  html += '<div class="chart-panel"><h3>Mapa das 14 semanas (até 10/11)</h3><div class="streak-row" id="streak-grid"></div></div>';
   container.innerHTML = html;
 
   const weekCounts = [];
-  for(let n=1;n<=TOTAL_SEMANAS;n++){ weekCounts.push(weekProgress(n).doneCt); }
+  for(let n=1;n<=14;n++){ weekCounts.push(weekProgress(n).doneCt); }
   const cumulative = [];
   let running=0;
   weekCounts.forEach(c=>{ running+=c; cumulative.push(running); });
-  const labels = Array.from({length:TOTAL_SEMANAS},(_,i)=>'S'+(i+1));
+  const labels = Array.from({length:14},(_,i)=>'S'+(i+1));
 
   if(chartInstance1) chartInstance1.destroy();
   if(chartInstance2) chartInstance2.destroy();
-  if(chartInstance3) chartInstance3.destroy();
-
-  // Gráfico de notas: linha sábado + linha domingo, eixo Y em %
-  const sabData = ns.porSemana.map(p=> p.sab!==undefined ? Math.round(p.sab/p.qtd*100) : null);
-  const domData = ns.porSemana.map(p=> p.dom!==undefined ? Math.round(p.dom/p.qtd*100) : null);
-  chartInstance3 = new Chart(document.getElementById('notas-chart').getContext('2d'), {
-    type:'line',
-    data:{labels, datasets:[
-      {label:'Sábado', data:sabData, borderColor:'#c97a2e', backgroundColor:'rgba(201,122,46,0.08)', spanGaps:true, tension:0.2, pointRadius:3, borderWidth:2},
-      {label:'Domingo', data:domData, borderColor:'#6fd0ff', backgroundColor:'rgba(111,208,255,0.08)', spanGaps:true, tension:0.2, pointRadius:3, borderWidth:2}
-    ]},
-    options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:true, labels:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}}}},
-      scales:{x:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, maxTicksLimit:14}, grid:{color:'#232631'}},
-              y:{min:0, max:100, ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, stepSize:20}, grid:{color:'#232631'}}}}
-  });
 
   chartInstance1 = new Chart(document.getElementById('progress-chart').getContext('2d'), {
     type:'line',
-    data:{labels, datasets:[{data:cumulative, borderColor:'#4fb0e0', backgroundColor:'rgba(79,176,224,0.12)', fill:true, tension:0.25, pointRadius:0, borderWidth:2}]},
+    data:{labels, datasets:[{data:cumulative, borderColor:'#6fbfa8', backgroundColor:'rgba(63,143,122,0.14)', fill:true, tension:0.25, pointRadius:0, borderWidth:2}]},
     options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-      scales:{x:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, maxTicksLimit:14}, grid:{color:'#232631'}},
-              y:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}}, grid:{color:'#232631'}}}}
+      scales:{x:{ticks:{color:'#a3a68c', font:{family:'JetBrains Mono', size:10}}, grid:{color:'#252718'}},
+              y:{ticks:{color:'#a3a68c', font:{family:'JetBrains Mono', size:10}}, grid:{color:'#252718'}}}}
   });
 
   const ctxNow = getNowContext();
   chartInstance2 = new Chart(document.getElementById('weekly-chart').getContext('2d'), {
     type:'bar',
-    data:{labels, datasets:[{data:weekCounts, backgroundColor: weekCounts.map((v,i)=>(i+1)===ctxNow.weekNum?'#c97a2e':'#5f8f6e'), borderRadius:2}]},
+    data:{labels, datasets:[{data:weekCounts, backgroundColor: weekCounts.map((v,i)=>(i+1)===ctxNow.weekNum?'#3f8f7a':'#8a9450'), borderRadius:2}]},
     options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-      scales:{x:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, maxTicksLimit:14}, grid:{display:false}},
-              y:{ticks:{color:'#9aa1b4', font:{family:'JetBrains Mono', size:10}, stepSize:5}, grid:{color:'#232631'}}}}
+      scales:{x:{ticks:{color:'#a3a68c', font:{family:'JetBrains Mono', size:10}}, grid:{display:false}},
+              y:{ticks:{color:'#a3a68c', font:{family:'JetBrains Mono', size:10}}, grid:{color:'#252718'}}}}
   });
 
   const grid = document.getElementById('streak-grid');
   let gridHtml = '';
-  for(let n=1;n<=TOTAL_SEMANAS;n++){
+  for(let n=1;n<=14;n++){
     const p = weekProgress(n);
-    const complete = p.doneCt===p.total && p.total>0;
-    const isCurrent = n===state.currentWeek;
+    const complete = p.total>0 && p.doneCt===p.total;
+    const isCurrent = n===ctxNow.weekNum;
     gridHtml += '<div class="streak-cell'+(complete?' complete':'')+(isCurrent?' current':'')+'" title="Semana '+n+': '+p.doneCt+'/'+p.total+'">'+n+'</div>';
   }
   grid.innerHTML = gridHtml;
@@ -1023,7 +625,6 @@ function renderTab(){
   document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active', p.getAttribute('data-tab')===state.activeTab));
   if(state.activeTab==='agora') renderAgora();
   else if(state.activeTab==='semana'){ state.viewWeek = getNowContext().weekNum; renderSemana(); }
-  else if(state.activeTab==='notas') renderNotas();
   else renderDashboard();
 }
 
